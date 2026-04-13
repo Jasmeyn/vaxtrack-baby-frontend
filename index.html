@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Vaccination Tracking Dashboard</title>
+</head>
+<body>
+    <header>
+        <h1>Baby Vaccination Tracker</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Vaccination Alerts</a></li>
+                <li><a href="#">Data Entry</a></li>
+                <li><a href="#">Timeline</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="alerts">
+            <h2>Vaccination Alerts</h2>
+            <p>Stay on top of your baby's vaccinations!</p>
+        </section>
+
+        <section id="data-entry">
+            <h2>Data Entry</h2>
+            <form>
+                <label for="baby-name">Baby's Name:</label>
+                <input type="text" id="baby-name" required>
+                <label for="vaccine-name">Vaccine Name:</label>
+                <input type="text" id="vaccine-name" required>
+                <label for="date-administered">Date Administered:</label>
+                <input type="date" id="date-administered" required>
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+
+        <section id="timeline">
+            <h2>Vaccination Timeline</h2>
+            <p>Visualize your baby’s vaccination history here.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Baby Vaccination Tracker</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
