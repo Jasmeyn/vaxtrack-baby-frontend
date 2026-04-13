@@ -1,0 +1,214 @@
+# VaxTrack Baby - Frontend
+
+A mobile-first healthcare web application for tracking baby vaccination schedules and community health reports.
+
+## 🎯 Project Overview
+
+**VaxTrack Baby** is a responsive web application designed to help parents and healthcare providers track infant vaccinations from birth to 12 months. The application features:
+
+- **Dashboard**: Quick overview with vaccination progress and alerts
+- **Vaccination Timeline**: Visual 0-12 month immunization schedule
+- **Vaccination Logger**: Simple form to record new vaccinations
+- **Progress Tracker**: Circular progress indicator and statistics
+- **Bottom Navigation**: Mobile-friendly navigation bar
+
+## 🎨 Design Philosophy
+
+- **Mobile-First**: Optimized for mobile devices with tablet/desktop support
+- **Healthcare Aesthetic**: Soft, calming color scheme with medical relevance
+- **Accessibility**: Clean, readable typography and high contrast ratios
+- **Responsive**: Adaptive layouts for all screen sizes
+
+## 🎭 Color Palette
+
+- **Primary Blue**: `#A2D2FF` - Trust, medical, calm
+- **Secondary Green**: `#B9FBC0` - Health, completion, success
+- **Accent Yellow**: `#FBF8CC` - Attention, pending status
+- **Neutral White**: `#FFFFFF` - Clean backgrounds
+- **Dark Gray**: `#333333` - Text and content
+
+## 📁 Project Structure
+
+```
+vaxtrack-baby-frontend/
+├── index.html          # Main HTML markup
+├── styles.css          # Mobile-first styling (BEM methodology)
+├── script.js           # Form handling & interactivity
+└── README.md          # Documentation
+```
+
+## ⚙️ Features
+
+### 1. Dashboard Section
+- **Next Vaccination Alert**: Displays upcoming vaccine with due date
+- **Progress Tracker**: Circular progress visualization showing vaccination completion percentage
+- **Quick Statistics**: Grid showing completed vs. pending vaccinations
+
+### 2. Vaccination Timeline (0-12 Months)
+Vertical timeline showcasing the immunization schedule with:
+- **Birth (0 months)**: BCG, Hepatitis B (1st)
+- **1.5 months**: DPT (1st), IPV (1st), Hepatitis B (2nd)
+- **2.5 months**: DPT (2nd), IPV (2nd)
+- **3.5 months**: DPT (3rd), IPV (3rd)
+- **6 months**: Hepatitis B (3rd), Typhoid (1st)
+- **9 months**: Measles (1st), Typhoid (2nd)
+- **12 months**: DPT Booster, Measles (2nd)
+
+### 3. Vaccination Logger Form
+BEM-styled form with:
+- Vaccine Name input
+- Date Administered picker
+- Healthcare Provider field
+- Submit button with success feedback
+
+### 4. Bottom Navigation
+Fixed navigation bar with four main sections:
+- 📊 Dashboard
+- 📅 Schedule
+- 📝 Records
+- ⚙️ Settings
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Modern web browser (Chrome, Firefox, Safari, Edge)
+- No build tools or dependencies required
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/Jasmeyn/vaxtrack-baby-frontend.git
+cd vaxtrack-baby-frontend
+```
+
+2. Open in browser:
+```bash
+# Using Python 3
+python -m http.server 8000
+
+# Using Node.js (http-server)
+npx http-server
+
+# Or simply open index.html in your browser
+```
+
+3. Navigate to `http://localhost:8000` (or your preferred port)
+
+## 💾 Local Storage
+
+The application uses browser's `localStorage` to persist vaccination records:
+
+```javascript
+// Access recorded vaccinations
+VaxTrack.getRecords()
+
+// Clear all records
+VaxTrack.clearRecords()
+```
+
+## 📱 Responsive Breakpoints
+
+- **Mobile**: < 768px (primary design focus)
+- **Tablet/Desktop**: ≥ 768px (enhanced spacing and layouts)
+
+## 🎬 Usage
+
+### Recording a Vaccination
+1. Scroll to "Log Vaccination" section
+2. Enter vaccine name (e.g., DPT, BCG)
+3. Select date administered
+4. Enter healthcare provider name
+5. Click "Record Vaccination"
+6. Progress tracker updates automatically
+
+### Viewing Progress
+- **Dashboard**: See overall completion percentage at a glance
+- **Timeline**: Track position within the 0-12 month schedule
+- **Statistics**: Quick reference for completed vs. pending vaccines
+
+## 🧪 Testing
+
+The application includes browser console utilities for testing:
+
+```javascript
+// View all recorded vaccinations
+VaxTrack.getRecords()
+
+// Output example:
+// [
+//   { vaccineName: "DPT", vaccineDate: "2026-04-10", provider: "City Hospital", recordedAt: "..." },
+//   { vaccineName: "BCG", vaccineDate: "2026-04-10", provider: "City Hospital", recordedAt: "..." }
+// ]
+
+// Clear all data and reload
+VaxTrack.clearRecords()
+```
+
+## 📋 Styling Methodology
+
+The project follows **BEM (Block Element Modifier)** CSS naming conventions:
+
+```css
+/* Block */
+.form { }
+
+/* Element */
+.form__input { }
+.form__button { }
+
+/* Modifier */
+.form__input--error { }
+.form__button--primary { }
+```
+
+## 🎯 CSS Variables
+
+All colors, spacing, and typography are defined as CSS variables for easy customization:
+
+```css
+--color-primary-blue: #A2D2FF
+--color-secondary-green: #B9FBC0
+--color-accent-yellow: #FBF8CC
+--spacing-md: 16px
+--font-size-lg: 24px
+/* ... and more */
+```
+
+## 🔄 Browser Compatibility
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
+
+## 📈 Future Enhancements
+
+- [ ] User authentication
+- [ ] Cloud data synchronization
+- [ ] Vaccination reminders/notifications
+- [ ] Multiple child profiles
+- [ ] Export vaccination records (PDF)
+- [ ] Community health statistics
+- [ ] Doctor/clinic directory integration
+- [ ] Dark mode support
+
+## 📄 License
+
+This project is open-source and available for community use.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit issues or pull requests to improve VaxTrack Baby.
+
+## 📧 Support
+
+For questions or feedback, please open an issue on GitHub.
+
+---
+
+**Last Updated**: April 13, 2026  
+**Version**: 1.0.0  
+**Status**: Initial Release  
+**Author**: Jasmeyn

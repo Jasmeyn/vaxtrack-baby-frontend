@@ -1,0 +1,314 @@
+/**
+ * VaxTrack Baby - Frontend Application
+ * Mobile-first vaccination tracker for babies (0-12 months)
+ * Local Storage powered, no backend required
+ */
+
+// ==================== NAMESPACE ====================
+const VaxTrack = {
+    // Key for localStorage
+    STORAGE_KEY: 'vaxtrack_baby_records',
+
+    /**
+     * Initialize the application
+     */
+    init() {
+        this.setupEventListeners();
+        this.displayRecords();
+        console.log('🎉 VaxTrack Baby initialized successfully!');
+    },
+
+    /**
+     * Setup all event listeners
+     */
+    setupEventListeners() {
+        // Form submission
+        const form = document.getElementById('vaccineForm');
+        if (form) {
+            form.addEventListener('submit', (e) => this.handleFormSubmit(e));
+        }
+
+        // Bottom navigation
+        const navItems = document.querySelectorAll('.bottom-nav__item');
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => this.handleNavigation(e));
+        });
+
+        // Set today's date as default in date input
+        this.setDefaultDate();
+    },
+
+    /**
+     * Handle form submission
+     */
+    handleFormSubmit(event) {
+        event.preventDefault();
+
+        const form = event.target;
+        const vaccineName = form.querySelector('#vaccineName').value.trim();
+        const vaccineDate = form.querySelector('#vaccineDate').value;
+        const provider = form.querySelector('#provider').value.trim();
+
+        // Validation
+        if (!vaccineName || !vaccineDate || !provider) {
+            this.showError('Please fill in all fields');
+            return;
+        }
+
+        // Create record
+        const record = {
+            vaccineName,
+            vaccineDate,
+            provider,
+            recordedAt: new Date().toISOString()
+        };
+
+        // Save to storage
+        this.saveRecord(record);
+
+        // Show success message
+        this.showSuccessMessage();
+
+        // Reset form
+        form.reset();
+        this.setDefaultDate();
+
+        // Update records display
+        this.displayRecords();
+
+        // Update progress
+        this.updateProgress();
+
+        // Update timeline
+        this.updateTimeline(vaccineName);
+
+        console.log('✓ Vaccination recorded:', record);
+    },
+
+    /**
+     * Save record to localStorage
+     */
+    saveRecord(record) {
+        const records = this.getRecords();
+        records.push(record);
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(records));
+    },
+
+    /**
+     * Get all records from localStorage
+     */
+    getRecords() {
+        const data = localStorage.getItem(this.STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+    },
+
+    /**
+     * Clear all records from localStorage
+     */
+    clearRecords() {
+        if (confirm('Are you sure you want to clear all vaccination records? This cannot be undone.')) {
+            localStorage.removeItem(this.STORAGE_KEY);
+            this.displayRecords();
+            this.updateProgress();
+            console.log('✓ All records cleared');
+        }
+    },
+
+    /**
+     * Display records on the page
+     */
+    displayRecords() {
+        const records = this.getRecords();
+        const recordsList = document.getElementById('recordsList');
+        const recordsContainer = document.getElementById('recordsContainer');
+
+        if (records.length === 0) {
+            if (recordsList) recordsList.style.display = 'none';
+            return;
+        }
+
+        // Show records list
+        if (recordsList) recordsList.style.display = 'block';
+
+        // Clear previous records
+        recordsContainer.innerHTML = '';
+
+        // Sort records by date (newest first)
+        const sortedRecords = [...records].sort((a, b) => 
+            new Date(b.recordedAt) - new Date(a.recordedAt)
+        );
+
+        // Display each record
+        sortedRecords.slice(0, 5).forEach(record => {
+            const recordElement = this.createRecordElement(record);
+            recordsContainer.appendChild(recordElement);
+        });
+    },
+
+    /**
+     * Create record DOM element
+     */
+    createRecordElement(record) {
+        const div = document.createElement('div');
+        div.className = 'record-item';
+
+        const dateObj = new Date(record.vaccineDate);
+        const formattedDate = dateObj.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+
+        div.innerHTML = `
+            <div class="record-item__vaccine">💉 ${record.vaccineName}</div>
+            <div class="record-item__details">
+                <div class="record-item__detail-item">
+                    <strong>Date:</strong> ${formattedDate}
+                </div>
+                <div class="record-item__detail-item">
+                    <strong>Provider:</strong> ${record.provider}
+                </div>
+            </div>
+        `;
+
+        return div;
+    },
+
+    /**
+     * Update progress tracker
+     */
+    updateProgress() {
+        const records = this.getRecords();
+        const totalVaccines = 17; // Total vaccines in 0-12 month schedule
+        const completedPercentage = Math.round((records.length / totalVaccines) * 100);
+
+        // Update percentage text
+        const percentageElement = document.querySelector('.progress-card__percentage');
+        if (percentageElement) {
+            percentageElement.textContent = completedPercentage + '%';
+        }
+
+        // Update circle progress
+        const progressCircle = document.querySelector('.progress-circle__fill');
+        if (progressCircle) {
+            const circumference = 2 * Math.PI * 54; // 54 is radius
+            const strokeDasharray = (completedPercentage / 100) * circumference;
+            progressCircle.style.strokeDasharray = `${strokeDasharray}, ${circumference}`;
+        }
+
+        // Update SVG text
+        const circleText = document.querySelector('.progress-circle__text');
+        if (circleText) {
+            circleText.textContent = completedPercentage + '%';
+        }
+
+        // Update stats
+        this.updateStats(records.length, totalVaccines - records.length);
+    },
+
+    /**
+     * Update statistics cards
+     */
+    updateStats(completed, pending) {
+        const completedCard = document.querySelector('.stat-card--completed .stat-card__value');
+        const pendingCard = document.querySelector('.stat-card--pending .stat-card__value');
+
+        if (completedCard) completedCard.textContent = completed;
+        if (pendingCard) pendingCard.textContent = pending;
+    },
+
+    /**
+     * Update timeline when vaccine is recorded
+     */
+    updateTimeline(vaccineName) {
+        const timelineItems = document.querySelectorAll('.timeline__vaccine');
+
+        timelineItems.forEach(item => {
+            const nameElement = item.querySelector('.timeline__vaccine-name');
+            if (nameElement && nameElement.textContent.includes(vaccineName)) {
+                // Update status
+                const statusElement = item.querySelector('.timeline__vaccine-status');
+                if (statusElement) {
+                    statusElement.textContent = '✓ Completed';
+                }
+
+                // Update styling
+                item.classList.remove('timeline__vaccine--pending');
+                item.classList.add('timeline__vaccine--completed');
+            }
+        });
+    },
+
+    /**
+     * Show success message
+     */
+    showSuccessMessage() {
+        const messageElement = document.getElementById('successMessage');
+        if (messageElement) {
+            messageElement.style.display = 'block';
+            setTimeout(() => {
+                messageElement.style.display = 'none';
+            }, 3000);
+        }
+    },
+
+    /**
+     * Show error message
+     */
+    showError(message) {
+        alert('⚠️ ' + message);
+    },
+
+    /**
+     * Set today's date as default in date input
+     */
+    setDefaultDate() {
+        const dateInput = document.querySelector('#vaccineDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+        }
+    },
+
+    /**
+     * Handle bottom navigation
+     */
+    handleNavigation(event) {
+        const navItems = document.querySelectorAll('.bottom-nav__item');
+        navItems.forEach(item => item.classList.remove('bottom-nav__item--active'));
+
+        event.currentTarget.classList.add('bottom-nav__item--active');
+
+        const section = event.currentTarget.getAttribute('data-nav');
+        console.log('📍 Navigating to:', section);
+
+        // Scroll to appropriate section
+        const targetSection = document.querySelector(`.section--${section}`);
+        if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+};
+
+// ==================== INITIALIZATION ====================
+// Initialize when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+    VaxTrack.init();
+});
+
+// ==================== CONSOLE UTILITIES ====================
+console.log(`
+╔════════════════════════════════════════╗
+║       VaxTrack Baby - Frontend         ║
+║    Mobile Healthcare Vaccination       ║
+║            Tracker v1.0                ║
+╚════════════════════════════════════════╝
+
+📚 Available Commands:
+  VaxTrack.getRecords()      - View all vaccination records
+  VaxTrack.clearRecords()    - Clear all records (confirmation required)
+
+💾 Data Storage: Browser LocalStorage
+📱 Responsive Design: Mobile-first approach
+🎨 Theme: Healthcare Aesthetic (Pastel colors)
+`);

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaxTrack Baby - Vaccination Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">VaxTrack Baby</h1>
+            <p class="header__subtitle">Vaccination Schedule Tracker</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Section -->
+        <section class="section section--dashboard">
+            <div class="section__container">
+                <h2 class="section__title">Dashboard</h2>
+
+                <!-- Next Vaccination Alert -->
+                <div class="alert alert--info">
+                    <div class="alert__icon">🔔</div>
+                    <div class="alert__content">
+                        <h3 class="alert__title">Next Vaccination Due</h3>
+                        <p class="alert__message">DPT (1st Dose) - Due at 1.5 months</p>
+                        <p class="alert__date">Due: May 28, 2026</p>
+                    </div>
+                </div>
+
+                <!-- Progress Tracker -->
+                <div class="progress-card">
+                    <div class="progress-card__header">
+                        <h3 class="progress-card__title">Vaccination Progress</h3>
+                        <span class="progress-card__percentage">70%</span>
+                    </div>
+                    <svg class="progress-circle" viewBox="0 0 120 120">
+                        <circle class="progress-circle__bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="progress-circle__fill" cx="60" cy="60" r="54"
+                            style="stroke-dasharray: 190.1, 339.3; stroke-dashoffset: 0;"></circle>
+                        <text class="progress-circle__text" x="60" y="65">70%</text>
+                    </svg>
+                </div>
+
+                <!-- Statistics Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-card--completed">
+                        <div class="stat-card__value">7</div>
+                        <div class="stat-card__label">Completed</div>
+                    </div>
+                    <div class="stat-card stat-card--pending">
+                        <div class="stat-card__value">3</div>
+                        <div class="stat-card__label">Pending</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vaccination Timeline Section -->
+        <section class="section section--timeline">
+            <div class="section__container">
+                <h2 class="section__title">0-12 Month Vaccination Schedule</h2>
+                <p class="section__subtitle">Baby's Immunization Timeline</p>
+
+                <div class="timeline">
+                    <!-- Birth (0 months) -->
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <h3 class="timeline__heading">Birth (0 months)</h3>
+                            <ul class="timeline__list">
+                                <li class="timeline__vaccine timeline__vaccine--completed">
+                                    <span class="timeline__vaccine-name">BCG</span>
+                                    <span class="timeline__vaccine-status">✓ Completed</span>
+                                </li>
+                                <li class="timeline__vaccine timeline__vaccine--completed">
+                                    <span class="timeline__vaccine-name">Hepatitis B (1st)</span>
+                                    <span class="timeline__vaccine-status">✓ Completed</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 1.5 months -->
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <h3 class="timeline__heading">1.5 Months</h3>
+                            <ul class="timeline__list">
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">DPT (1st Dose)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">IPV (1st Dose)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">Hepatitis B (2nd)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 2.5 months -->
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <h3 class="timeline__heading">2.5 Months</h3>
+                            <ul class="timeline__list">
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">DPT (2nd Dose)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">IPV (2nd Dose)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 3.5 months -->
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <h3 class="timeline__heading">3.5 Months</h3>
+                            <ul class="timeline__list">
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">DPT (3rd Dose)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">IPV (3rd Dose)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 6 months -->
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <h3 class="timeline__heading">6 Months</h3>
+                            <ul class="timeline__list">
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">Hepatitis B (3rd)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">Typhoid (1st)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 9 months -->
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <h3 class="timeline__heading">9 Months</h3>
+                            <ul class="timeline__list">
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">Measles (1st)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">Typhoid (2nd)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 12 months -->
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <h3 class="timeline__heading">12 Months</h3>
+                            <ul class="timeline__list">
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">DPT Booster</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                                <li class="timeline__vaccine timeline__vaccine--pending">
+                                    <span class="timeline__vaccine-name">Measles (2nd)</span>
+                                    <span class="timeline__vaccine-status">⏳ Pending</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vaccination Logger Form Section -->
+        <section class="section section--form">
+            <div class="section__container">
+                <h2 class="section__title">Log Vaccination</h2>
+                <p class="section__subtitle">Record a new vaccination</p>
+
+                <form class="form" id="vaccineForm">
+                    <div class="form__group">
+                        <label class="form__label" for="vaccineName">Vaccine Name</label>
+                        <input class="form__input form__input--text" type="text" id="vaccineName"
+                            name="vaccineName" placeholder="e.g., DPT, BCG, Measles" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="vaccineDate">Date Administered</label>
+                        <input class="form__input form__input--date" type="date" id="vaccineDate"
+                            name="vaccineDate" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="provider">Healthcare Provider</label>
+                        <input class="form__input form__input--text" type="text" id="provider"
+                            name="provider" placeholder="e.g., City Hospital, Clinic Name" required>
+                    </div>
+
+                    <button class="form__button form__button--primary" type="submit">
+                        Record Vaccination
+                    </button>
+
+                    <div class="form__message form__message--success" id="successMessage" style="display: none;">
+                        ✓ Vaccination recorded successfully!
+                    </div>
+                </form>
+
+                <!-- Recent Records -->
+                <div class="records-list" id="recordsList" style="display: none;">
+                    <h3 class="records-list__title">Recent Records</h3>
+                    <div id="recordsContainer" class="records-list__container">
+                        <!-- Records will be added here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a class="bottom-nav__item bottom-nav__item--active" href="#dashboard" data-nav="dashboard">
+            <span class="bottom-nav__icon">📊</span>
+            <span class="bottom-nav__label">Dashboard</span>
+        </a>
+        <a class="bottom-nav__item" href="#schedule" data-nav="schedule">
+            <span class="bottom-nav__icon">📅</span>
+            <span class="bottom-nav__label">Schedule</span>
+        </a>
+        <a class="bottom-nav__item" href="#records" data-nav="records">
+            <span class="bottom-nav__icon">📝</span>
+            <span class="bottom-nav__label">Records</span>
+        </a>
+        <a class="bottom-nav__item" href="#settings" data-nav="settings">
+            <span class="bottom-nav__icon">⚙️</span>
+            <span class="bottom-nav__label">Settings</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
